@@ -1620,6 +1620,16 @@ services:
     volumes:
       - ./volumes/unstructured:/app/data
 
+  # Ollama サービスを追加
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: always
+    volumes:
+      - ./volumes/ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+
 networks:
   # create a network between sandbox, api and ssrf_proxy, and can not access outside.
   ssrf_proxy_network:
